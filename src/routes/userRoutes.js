@@ -19,7 +19,7 @@ router.get('/', userValidators.validateGetUsers, userControllers.getAllUsers);
 router.get('/:id', userValidators.validIdParam, userControllers.getUserById);
 router.delete('/:id', auth.protect, authorize('admin'), userValidators.validIdParam, userControllers.deleteUser);
 router.put('/:id', userValidators.validIdParam, userValidators.validateUpdateUser, userControllers.updateUser);
-router.post('/', userValidators.validateCreateUser,  userControllers.createUser);
+router.post('/signup', userValidators.validateCreateUser,  userControllers.createUser);
 
 
 

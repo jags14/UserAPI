@@ -17,6 +17,15 @@ const getAllUsers = catchAsync(async (req, res) => {
         meta
     });
 });
+
+const getUserProfile = catchAsync(async (req, res) => {
+    const userId = parseInt(req.user.id);
+    const user = userService.getUserById(userId);
+    return res.status(200).json({
+        status: 'success',
+        data: user
+    });
+})
 const getUserById = catchAsync(async (req, res) => {
     const user = userService.getUserById(req.params.id);
     return res.status(200).json({
@@ -49,6 +58,7 @@ const createUser = catchAsync(async (req, res) => {
 module.exports = {
     getAllUsers,
     getUserById,
+    getUserProfile,
     createUser,
     deleteUser,
     updateUser

@@ -9,6 +9,7 @@ const authorize = require('../../middlewares/authorization');
 // router.get('/', auth.protect, authorize('user', 'admin'), userValidators.validateGetUsers, userControllers.getAllUsers);
 router.get('/', userValidators.validateGetUsers, userControllers.getAllUsers);
 router.get('/:id', userValidators.validIdParam, userControllers.getUserById);
+router.get('/profile', auth.protect, userControllers.getUserProfile);
 router.delete('/:id', auth.protect, authorize('admin'), userValidators.validIdParam, userControllers.deleteUser);
 router.put('/:id', userValidators.validIdParam, userValidators.validateUpdateUser, userControllers.updateUser);
 router.post('/', userValidators.validateCreateUser,  userControllers.createUser);

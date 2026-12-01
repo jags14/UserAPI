@@ -62,3 +62,11 @@ REFRESH_TOKEN_SECRET=your_refresh_token_secret
 - Add unit and Integration tests
 - Deploy to cloud (AWS / Render)
 - Add Email Verification
+
+## Live Demo
+
+API Base URL:
+https://userapi-bkwi.onrender.com/api/v1
+
+Swagger Docs:
+https://userapi-bkwi.onrender.com/docs

@@ -1,5 +1,6 @@
 const swaggerJSDoc = require('swagger-jsdoc');
 const swaggerUI = require('swagger-ui-express');
+require('dotenv').config();
 
 const options = {
     definition: {
@@ -13,7 +14,7 @@ const options = {
     },
     servers: [
         {
-            url: 'http://localhost:3000/api/v1'
+            url: process.env.BASE_URL || 'http://localhost:3000/api/v1'
         }
     ],
     apis: ['./src/docs/**/*.js', './src/module/**/*.js']
